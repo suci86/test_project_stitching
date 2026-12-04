@@ -24,3 +24,5 @@ traced_model.pt
 
 # Logs
 *.log
+# Secrets
+.env
