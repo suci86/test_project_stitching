@@ -1,0 +1,11 @@
+{
+  "source_run": "C:\\Users\\farellfahrozi\\Documents\\Projects\\my_github\\stitching_mosaic_image\\runs\\train\\yolo26m_afb\\weights\\best.pt",
+  "pretrained": "yolo26m.pt",
+  "epochs": 110,
+  "imgsz": 640,
+  "best_conf": 0.17,
+  "valid_f1": 0.5476,
+  "test_precision": 0.5897,
+  "test_recall": 0.5741,
+  "test_f1": 0.5818
+}

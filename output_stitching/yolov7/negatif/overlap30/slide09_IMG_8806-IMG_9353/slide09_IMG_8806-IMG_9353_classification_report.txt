@@ -1,0 +1,37 @@
+=============================================
+          RESULT MOSAIC [yolov7]
+=============================================
+Total Field of View          : 16 images
+Effective Field of View      : 9.6 (overlap removed)
+Total Boxes                  : 2 AFB (3 before de-duplication)
+Total FoVs(+)                : 2 FoVs
+Total FoVs(-)                : 14 FoVs
+Av AFB/FoVs(+)               : 1.00 AFB/FoVs(+)
+AFB / 100 FoV                : 20.82
+Classification Result        : TB 1+
+Expected (folder)            : Negatif -> MISMATCH
+Overlap setting / measured   : 30% / x=30.1% y=30.2%
+Stitching accuracy           : 24/24 pairs aligned (<=3 px)
+Overlap twin rate            : 2/3
+Ground truth AFB             : 0 (counting accuracy 0.0%)
+Registration vs truth        : 100.0% tiles <= 3 px (mean 0.22 px)
+Detection vs truth (mosaic)  : P=0.000 R=1.000 F1=0.000
+---------------------------------------------
+
+The total number of AFB/FoV :
+1 IMG_1000.jpg    :
+2 IMG_1001.jpg    :
+3 IMG_1002.jpg    : raw=1, owned=1 AFB
+4 IMG_1003.jpg    : raw=1, owned=0 AFB
+5 IMG_1004.jpg    :
+6 IMG_1005.jpg    :
+7 IMG_1006.jpg    :
+8 IMG_1007.jpg    :
+9 IMG_1008.jpg    :
+10 IMG_1009.jpg    :
+11 IMG_1010.jpg    :
+12 IMG_1011.jpg    :
+13 IMG_1012.jpg    :
+14 IMG_1013.jpg    :
+15 IMG_1014.jpg    : raw=1, owned=1 AFB
+16 IMG_1015.jpg    :

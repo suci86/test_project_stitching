@@ -1,0 +1,4 @@
+time,model,status,epoch,total,progress_%,epoch_progress_%,P,R,mAP50,mAP50-95,best_epoch,best_mAP50,best_mAP50-95,since_best,patience,sec_per_epoch,eta_s,test_f1,best_conf,stitched
+2026-12-07 07:58:32,yolo26,selesai,110,110,100.0,,0.48579,0.5773,0.50433,0.19804,97,0.51297,0.20101,13,30,302.60000000000036,0,0.5818,0.17,True
+2026-12-07 07:58:32,yolov7,selesai,110,110,100.0,,0.2597,0.2916,0.1692,0.05461,11,0.3264,0.1022,99,0,,0,0.2877,0.07,True
+2026-12-07 07:58:32,rtdetr,selesai,110,110,100.0,,0.2575,0.40705,0.21629,0.0837,90,0.23325,0.09595,20,30,628.5,0,0.2906,0.37,True

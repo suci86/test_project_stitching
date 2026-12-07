@@ -1,0 +1,11 @@
+{
+  "source_run": "C:\\Users\\farellfahrozi\\Documents\\Projects\\my_github\\stitching_mosaic_image\\runs\\train\\yolov7w6_afb\\weights\\best.pt",
+  "pretrained": "yolov7-w6_training.pt",
+  "epochs": 110,
+  "imgsz": 640,
+  "best_conf": 0.07,
+  "valid_f1": 0.3967,
+  "test_precision": 0.4171,
+  "test_recall": 0.2196,
+  "test_f1": 0.2877
+}

@@ -1,0 +1,13 @@
+names:
+- AFB
+nc: 1
+roboflow:
+  license: CC BY 4.0
+  project: ta_mosaic-microscopic-images
+  url: https://universe.roboflow.com/naufal-ilmi-efg7v/ta_mosaic-microscopic-images/dataset/3
+  version: 3
+  workspace: naufal-ilmi-efg7v
+test: test/images
+train: train/images
+val: valid/images
+path: C:/Users/farellfahrozi/Documents/Projects/my_github/stitching_mosaic_image/datasets/ta_mosaic-microscopic-images-v3-yolov8

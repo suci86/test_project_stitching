@@ -1,0 +1,5 @@
+model,overlap,det_precision_%,det_recall_%,det_f1_%,det_mAP50_%,det_mAP50-95_%,conf,samples,grade_accuracy_%,stitch_accuracy_%,stitch_mean_error_px,overlap_twin_rate_%,gt_registration_%,gt_mean_reg_error_px,gt_count_accuracy_%,gt_true_afb,gt_counted_afb,gt_mosaic_precision_%,gt_mosaic_recall_%,gt_mosaic_f1_%
+yolo26,20,,,,,,,9,55.56,100.0,0.13,87.86,100.0,0.37,58.8,378,474,49.37,61.9,54.93
+yolo26,30,,,,,,,9,55.56,100.0,0.13,87.86,100.0,0.37,58.8,378,474,49.37,61.9,54.93
+yolo26,50,,,,,,,9,55.56,100.0,0.13,87.86,100.0,0.37,58.8,378,474,49.37,61.9,54.93
+yolo26,all,,,,,,,27,55.56,100.0,0.13,87.86,100.0,0.37,58.8,1134,1422,49.37,61.9,54.93

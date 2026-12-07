@@ -14,15 +14,31 @@ wheels/
 # skills
 
 # Data and Models
-datasets/
-models/
+# datasets/ (images + labels) and models/ (best_*.pt via Git LFS + model cards) are tracked
+datasets/**/*.cache
+datasets/**/*.yolov7cache
 projects_output/
-output/
 output_split/
-runs/
 traced_model.pt
+
+# Reports (CSV/TXT) are tracked; rendered images and run markers are not
+output/**/*.jpg
+output_stitching/**/*.jpg
+output_stitching/**/.done
+
+# Training runs: keep the per-model metrics and curves, not weights, batch images or logs
+runs/*
+!runs/train/
+runs/train/*/weights/
+runs/train/*/*.jpg
+runs/train/*/events.out.tfevents.*
+!runs/training_status.csv
+!runs/training_progress.png
 
 # Logs
 *.log
 # Secrets
 .env
+
+# Pretrained weights downloaded by Ultralytics
+/*.pt

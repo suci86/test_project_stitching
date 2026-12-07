@@ -1,0 +1,79 @@
+Total Field of view,total boxes,total FoVs(+),total FoVs(-),Av AFB/FoVs(+),Classification Result,Kategori,File_Source,Relative_Path
+300,6,6,294,1,Scanty (6 AFB/100 FoV),negatif,25012301A-356_classification_report.csv,overlap20\25012301A-356\25012301A-356_classification_report.csv
+300,2,2,298,1,Scanty (2 AFB/100 FoV),negatif,25012301B-356_classification_report.csv,overlap20\25012301B-356\25012301B-356_classification_report.csv
+300,1,1,299,1,Scanty (1 AFB/100 FoV),negatif,25014002A-360_classification_report.csv,overlap20\25014002A-360\25014002A-360_classification_report.csv
+300,15,15,285,1,TB 1+,negatif,25066602 A 153_classification_report.csv,overlap20\25066602 A 153\25066602 A 153_classification_report.csv
+300,7,7,293,1,Scanty (7 AFB/100 FoV),negatif,25077801 B 193_classification_report.csv,overlap20\25077801 B 193\25077801 B 193_classification_report.csv
+300,6,6,294,1,Scanty (6 AFB/100 FoV),negatif,25012301A-356_classification_report.csv,overlap30\25012301A-356\25012301A-356_classification_report.csv
+300,2,2,298,1,Scanty (2 AFB/100 FoV),negatif,25012301B-356_classification_report.csv,overlap30\25012301B-356\25012301B-356_classification_report.csv
+300,1,1,299,1,Scanty (1 AFB/100 FoV),negatif,25014002A-360_classification_report.csv,overlap30\25014002A-360\25014002A-360_classification_report.csv
+300,15,15,285,1,TB 1+,negatif,25066602 A 153_classification_report.csv,overlap30\25066602 A 153\25066602 A 153_classification_report.csv
+300,7,7,293,1,Scanty (7 AFB/100 FoV),negatif,25077801 B 193_classification_report.csv,overlap30\25077801 B 193\25077801 B 193_classification_report.csv
+300,6,6,294,1,Scanty (6 AFB/100 FoV),negatif,25012301A-356_classification_report.csv,overlap50\25012301A-356\25012301A-356_classification_report.csv
+300,2,2,298,1,Scanty (2 AFB/100 FoV),negatif,25012301B-356_classification_report.csv,overlap50\25012301B-356\25012301B-356_classification_report.csv
+300,1,1,299,1,Scanty (1 AFB/100 FoV),negatif,25014002A-360_classification_report.csv,overlap50\25014002A-360\25014002A-360_classification_report.csv
+300,15,15,285,1,TB 1+,negatif,25066602 A 153_classification_report.csv,overlap50\25066602 A 153\25066602 A 153_classification_report.csv
+300,7,7,293,1,Scanty (7 AFB/100 FoV),negatif,25077801 B 193_classification_report.csv,overlap50\25077801 B 193\25077801 B 193_classification_report.csv
+300,2,2,298,1,Scanty (2 AFB/100 FoV),scanty,25001201A-206_classification_report.csv,overlap20\25001201A-206\25001201A-206_classification_report.csv
+300,6,6,294,1,Scanty (6 AFB/100 FoV),scanty,25005101B-229_4AFB_classification_report.csv,overlap20\25005101B-229_4AFB\25005101B-229_4AFB_classification_report.csv
+300,0,0,300,0,Negatif,scanty,25007801B-285_9AFB_classification_report.csv,overlap20\25007801B-285_9AFB\25007801B-285_9AFB_classification_report.csv
+300,5,4,296,1,Scanty (5 AFB/100 FoV),scanty,25014101B-355_classification_report.csv,overlap20\25014101B-355\25014101B-355_classification_report.csv
+300,31,23,277,1,TB 1+,scanty,25014801A-367_classification_report.csv,overlap20\25014801A-367\25014801A-367_classification_report.csv
+300,2,2,298,1,Scanty (2 AFB/100 FoV),scanty,25001201A-206_classification_report.csv,overlap30\25001201A-206\25001201A-206_classification_report.csv
+300,6,6,294,1,Scanty (6 AFB/100 FoV),scanty,25005101B-229_4AFB_classification_report.csv,overlap30\25005101B-229_4AFB\25005101B-229_4AFB_classification_report.csv
+300,0,0,300,0,Negatif,scanty,25007801B-285_9AFB_classification_report.csv,overlap30\25007801B-285_9AFB\25007801B-285_9AFB_classification_report.csv
+300,5,4,296,1,Scanty (5 AFB/100 FoV),scanty,25014101B-355_classification_report.csv,overlap30\25014101B-355\25014101B-355_classification_report.csv
+300,31,23,277,1,TB 1+,scanty,25014801A-367_classification_report.csv,overlap30\25014801A-367\25014801A-367_classification_report.csv
+300,2,2,298,1,Scanty (2 AFB/100 FoV),scanty,25001201A-206_classification_report.csv,overlap50\25001201A-206\25001201A-206_classification_report.csv
+300,6,6,294,1,Scanty (6 AFB/100 FoV),scanty,25005101B-229_4AFB_classification_report.csv,overlap50\25005101B-229_4AFB\25005101B-229_4AFB_classification_report.csv
+300,0,0,300,0,Negatif,scanty,25007801B-285_9AFB_classification_report.csv,overlap50\25007801B-285_9AFB\25007801B-285_9AFB_classification_report.csv
+300,5,4,296,1,Scanty (5 AFB/100 FoV),scanty,25014101B-355_classification_report.csv,overlap50\25014101B-355\25014101B-355_classification_report.csv
+300,31,23,277,1,TB 1+,scanty,25014801A-367_classification_report.csv,overlap50\25014801A-367\25014801A-367_classification_report.csv
+300,313,83,217,3,TB 2+,tb1+,25001001B-204_classification_report.csv,overlap20\25001001B-204\25001001B-204_classification_report.csv
+300,12,7,293,1,TB 1+,tb1+,25005001A-220_classification_report.csv,overlap20\25005001A-220\25005001A-220_classification_report.csv
+300,61,37,263,1,TB 1+,tb1+,25012101A-331_classification_report.csv,overlap20\25012101A-331\25012101A-331_classification_report.csv
+300,8,7,293,1,Scanty (8 AFB/100 FoV),tb1+,25012501A-342_classification_report.csv,overlap20\25012501A-342\25012501A-342_classification_report.csv
+300,15,13,287,1,TB 1+,tb1+,25013501A-344_classification_report.csv,overlap20\25013501A-344\25013501A-344_classification_report.csv
+300,76,43,257,1,TB 1+,tb1+,25023301A-420_classification_report.csv,overlap20\25023301A-420\25023301A-420_classification_report.csv
+300,313,83,217,3,TB 2+,tb1+,25001001B-204_classification_report.csv,overlap30\25001001B-204\25001001B-204_classification_report.csv
+300,12,7,293,1,TB 1+,tb1+,25005001A-220_classification_report.csv,overlap30\25005001A-220\25005001A-220_classification_report.csv
+300,61,37,263,1,TB 1+,tb1+,25012101A-331_classification_report.csv,overlap30\25012101A-331\25012101A-331_classification_report.csv
+300,8,7,293,1,Scanty (8 AFB/100 FoV),tb1+,25012501A-342_classification_report.csv,overlap30\25012501A-342\25012501A-342_classification_report.csv
+300,15,13,287,1,TB 1+,tb1+,25013501A-344_classification_report.csv,overlap30\25013501A-344\25013501A-344_classification_report.csv
+300,76,43,257,1,TB 1+,tb1+,25023301A-420_classification_report.csv,overlap30\25023301A-420\25023301A-420_classification_report.csv
+300,313,83,217,3,TB 2+,tb1+,25001001B-204_classification_report.csv,overlap50\25001001B-204\25001001B-204_classification_report.csv
+300,12,7,293,1,TB 1+,tb1+,25005001A-220_classification_report.csv,overlap50\25005001A-220\25005001A-220_classification_report.csv
+300,61,37,263,1,TB 1+,tb1+,25012101A-331_classification_report.csv,overlap50\25012101A-331\25012101A-331_classification_report.csv
+300,8,7,293,1,Scanty (8 AFB/100 FoV),tb1+,25012501A-342_classification_report.csv,overlap50\25012501A-342\25012501A-342_classification_report.csv
+300,15,13,287,1,TB 1+,tb1+,25013501A-344_classification_report.csv,overlap50\25013501A-344\25013501A-344_classification_report.csv
+300,76,43,257,1,TB 1+,tb1+,25023301A-420_classification_report.csv,overlap50\25023301A-420\25023301A-420_classification_report.csv
+50,5,5,45,1,Scanty (5 AFB/100 FoV),tb2+,25012101A-331_classification_report.csv,overlap20\25012101A-331\25012101A-331_classification_report.csv
+50,2,2,48,1,Scanty (2 AFB/100 FoV),tb2+,25013501B-344_classification_report.csv,overlap20\25013501B-344\25013501B-344_classification_report.csv
+50,1,1,49,1,Scanty (1 AFB/100 FoV),tb2+,25013901B-357_classification_report.csv,overlap20\25013901B-357\25013901B-357_classification_report.csv
+50,52,24,26,2,TB 1+,tb2+,25017301A-371_classification_report.csv,overlap20\25017301A-371\25017301A-371_classification_report.csv
+50,5,5,45,1,Scanty (5 AFB/100 FoV),tb2+,25095201 A 310_classification_report.csv,overlap20\25095201 A 310\25095201 A 310_classification_report.csv
+50,5,5,45,1,Scanty (5 AFB/100 FoV),tb2+,25012101A-331_classification_report.csv,overlap30\25012101A-331\25012101A-331_classification_report.csv
+50,2,2,48,1,Scanty (2 AFB/100 FoV),tb2+,25013501B-344_classification_report.csv,overlap30\25013501B-344\25013501B-344_classification_report.csv
+50,1,1,49,1,Scanty (1 AFB/100 FoV),tb2+,25013901B-357_classification_report.csv,overlap30\25013901B-357\25013901B-357_classification_report.csv
+50,52,24,26,2,TB 1+,tb2+,25017301A-371_classification_report.csv,overlap30\25017301A-371\25017301A-371_classification_report.csv
+50,5,5,45,1,Scanty (5 AFB/100 FoV),tb2+,25095201 A 310_classification_report.csv,overlap30\25095201 A 310\25095201 A 310_classification_report.csv
+50,5,5,45,1,Scanty (5 AFB/100 FoV),tb2+,25012101A-331_classification_report.csv,overlap50\25012101A-331\25012101A-331_classification_report.csv
+50,2,2,48,1,Scanty (2 AFB/100 FoV),tb2+,25013501B-344_classification_report.csv,overlap50\25013501B-344\25013501B-344_classification_report.csv
+50,1,1,49,1,Scanty (1 AFB/100 FoV),tb2+,25013901B-357_classification_report.csv,overlap50\25013901B-357\25013901B-357_classification_report.csv
+50,52,24,26,2,TB 1+,tb2+,25017301A-371_classification_report.csv,overlap50\25017301A-371\25017301A-371_classification_report.csv
+50,5,5,45,1,Scanty (5 AFB/100 FoV),tb2+,25095201 A 310_classification_report.csv,overlap50\25095201 A 310\25095201 A 310_classification_report.csv
+20,75,20,0,3,TB 1+,tb3+,25000901A12-203_classification_report.csv,overlap20\25000901A12-203\25000901A12-203_classification_report.csv
+20,63,17,3,3,TB 1+,tb3+,25000901A3-203_classification_report.csv,overlap20\25000901A3-203\25000901A3-203_classification_report.csv
+20,21,14,6,1,TB 1+,tb3+,25006901A1-265_classification_report.csv,overlap20\25006901A1-265\25006901A1-265_classification_report.csv
+20,235,20,0,11,TB 3+,tb3+,25009801B7-309_classification_report.csv,overlap20\25009801B7-309\25009801B7-309_classification_report.csv
+20,348,18,2,19,TB 3+,tb3+,25023901A-423_classification_report.csv,overlap20\25023901A-423\25023901A-423_classification_report.csv
+20,75,20,0,3,TB 1+,tb3+,25000901A12-203_classification_report.csv,overlap30\25000901A12-203\25000901A12-203_classification_report.csv
+20,63,17,3,3,TB 1+,tb3+,25000901A3-203_classification_report.csv,overlap30\25000901A3-203\25000901A3-203_classification_report.csv
+20,21,14,6,1,TB 1+,tb3+,25006901A1-265_classification_report.csv,overlap30\25006901A1-265\25006901A1-265_classification_report.csv
+20,235,20,0,11,TB 3+,tb3+,25009801B7-309_classification_report.csv,overlap30\25009801B7-309\25009801B7-309_classification_report.csv
+20,347,18,2,19,TB 3+,tb3+,25023901A-423_classification_report.csv,overlap30\25023901A-423\25023901A-423_classification_report.csv
+20,75,20,0,3,TB 1+,tb3+,25000901A12-203_classification_report.csv,overlap50\25000901A12-203\25000901A12-203_classification_report.csv
+20,63,17,3,3,TB 1+,tb3+,25000901A3-203_classification_report.csv,overlap50\25000901A3-203\25000901A3-203_classification_report.csv
+20,21,14,6,1,TB 1+,tb3+,25006901A1-265_classification_report.csv,overlap50\25006901A1-265\25006901A1-265_classification_report.csv
+20,235,20,0,11,TB 3+,tb3+,25009801B7-309_classification_report.csv,overlap50\25009801B7-309\25009801B7-309_classification_report.csv
+20,348,18,2,19,TB 3+,tb3+,25023901A-423_classification_report.csv,overlap50\25023901A-423\25023901A-423_classification_report.csv

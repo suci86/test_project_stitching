@@ -1,0 +1,95 @@
+{
+ "split": "test",
+ "sources": [
+  "IMG_8806_JPG.rf.c945e084dbdadc9e46586766f3153438.jpg",
+  "IMG_9057_JPG.rf.79e00d46a4a0a7050a193a2b3230c5df.jpg",
+  "IMG_9058_JPG.rf.6deae3dd682fdeeda29f24f1ab753090.jpg",
+  "IMG_9100_JPG.rf.695a1035649bea031410429eb79201f1.jpg",
+  "IMG_9147_JPG.rf.32778bde6e3bde0de93680d7e4b2dc08.jpg",
+  "IMG_9266_JPG.rf.3919d92c8ac6179fcdd281bff91c24ff.jpg",
+  "IMG_9302_JPG.rf.e8c969e3ffa7afa40f821c2ea38a593b.jpg",
+  "IMG_9352_JPG.rf.7dfde2ad6f6bac651cb3f70d4074bfea.jpg",
+  "IMG_9353_JPG.rf.80865a240972e5978b7f29749dca7503.jpg"
+ ],
+ "rows": 4,
+ "cols": 4,
+ "tile_w": 640,
+ "tile_h": 480,
+ "true_overlap": 0.3,
+ "jitter_px": 8,
+ "canvas_wh": [
+  1984,
+  1488
+ ],
+ "positions": [
+  [
+   6,
+   0
+  ],
+  [
+   451,
+   5
+  ],
+  [
+   901,
+   0
+  ],
+  [
+   1344,
+   0
+  ],
+  [
+   0,
+   335
+  ],
+  [
+   449,
+   330
+  ],
+  [
+   895,
+   328
+  ],
+  [
+   1344,
+   342
+  ],
+  [
+   0,
+   675
+  ],
+  [
+   453,
+   680
+  ],
+  [
+   902,
+   671
+  ],
+  [
+   1344,
+   680
+  ],
+  [
+   0,
+   1008
+  ],
+  [
+   455,
+   1008
+  ],
+  [
+   902,
+   1008
+  ],
+  [
+   1341,
+   1008
+  ]
+ ],
+ "gt_boxes": [],
+ "true_afb": 0,
+ "effective_fov": 9.61,
+ "expected_grade": "Negatif",
+ "kategori": "negatif"
+}

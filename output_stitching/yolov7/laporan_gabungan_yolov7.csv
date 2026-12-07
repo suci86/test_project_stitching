@@ -1,0 +1,28 @@
+Total Field of view,total boxes,total FoVs(+),total FoVs(-),Av AFB/FoVs(+),Classification Result,Kategori,File_Source,Relative_Path
+16,0,0,16,0,Negatif,negatif,slide06_IMG_6004-IMG_8447_classification_report.csv,overlap20\slide06_IMG_6004-IMG_8447\slide06_IMG_6004-IMG_8447_classification_report.csv
+16,1,1,15,1,TB 1+,negatif,slide07_IMG_8448-IMG_8546_classification_report.csv,overlap20\slide07_IMG_8448-IMG_8546\slide07_IMG_8448-IMG_8546_classification_report.csv
+16,0,0,16,0,Negatif,negatif,slide08_IMG_8561-IMG_8701_classification_report.csv,overlap20\slide08_IMG_8561-IMG_8701\slide08_IMG_8561-IMG_8701_classification_report.csv
+16,2,2,14,1,TB 1+,negatif,slide09_IMG_8806-IMG_9353_classification_report.csv,overlap20\slide09_IMG_8806-IMG_9353\slide09_IMG_8806-IMG_9353_classification_report.csv
+16,0,0,16,0,Negatif,negatif,slide06_IMG_6004-IMG_8447_classification_report.csv,overlap30\slide06_IMG_6004-IMG_8447\slide06_IMG_6004-IMG_8447_classification_report.csv
+16,1,1,15,1,TB 1+,negatif,slide07_IMG_8448-IMG_8546_classification_report.csv,overlap30\slide07_IMG_8448-IMG_8546\slide07_IMG_8448-IMG_8546_classification_report.csv
+16,0,0,16,0,Negatif,negatif,slide08_IMG_8561-IMG_8701_classification_report.csv,overlap30\slide08_IMG_8561-IMG_8701\slide08_IMG_8561-IMG_8701_classification_report.csv
+16,2,2,14,1,TB 1+,negatif,slide09_IMG_8806-IMG_9353_classification_report.csv,overlap30\slide09_IMG_8806-IMG_9353\slide09_IMG_8806-IMG_9353_classification_report.csv
+16,0,0,16,0,Negatif,negatif,slide06_IMG_6004-IMG_8447_classification_report.csv,overlap50\slide06_IMG_6004-IMG_8447\slide06_IMG_6004-IMG_8447_classification_report.csv
+16,1,1,15,1,TB 1+,negatif,slide07_IMG_8448-IMG_8546_classification_report.csv,overlap50\slide07_IMG_8448-IMG_8546\slide07_IMG_8448-IMG_8546_classification_report.csv
+16,0,0,16,0,Negatif,negatif,slide08_IMG_8561-IMG_8701_classification_report.csv,overlap50\slide08_IMG_8561-IMG_8701\slide08_IMG_8561-IMG_8701_classification_report.csv
+16,2,2,14,1,TB 1+,negatif,slide09_IMG_8806-IMG_9353_classification_report.csv,overlap50\slide09_IMG_8806-IMG_9353\slide09_IMG_8806-IMG_9353_classification_report.csv
+16,29,7,9,4,TB 2+,tb2+,slide02_IMG_3553-IMG_4642_classification_report.csv,overlap20\slide02_IMG_3553-IMG_4642\slide02_IMG_3553-IMG_4642_classification_report.csv
+16,56,16,0,4,TB 2+,tb2+,slide03_IMG_4649-IMG_5249_classification_report.csv,overlap20\slide03_IMG_4649-IMG_5249\slide03_IMG_4649-IMG_5249_classification_report.csv
+16,45,14,2,3,TB 2+,tb2+,slide04_IMG_5262-IMG_5340_classification_report.csv,overlap20\slide04_IMG_5262-IMG_5340\slide04_IMG_5262-IMG_5340_classification_report.csv
+16,29,11,5,3,TB 2+,tb2+,slide05_IMG_5343-IMG_5982_classification_report.csv,overlap20\slide05_IMG_5343-IMG_5982\slide05_IMG_5343-IMG_5982_classification_report.csv
+16,29,7,9,4,TB 2+,tb2+,slide02_IMG_3553-IMG_4642_classification_report.csv,overlap30\slide02_IMG_3553-IMG_4642\slide02_IMG_3553-IMG_4642_classification_report.csv
+16,56,16,0,4,TB 2+,tb2+,slide03_IMG_4649-IMG_5249_classification_report.csv,overlap30\slide03_IMG_4649-IMG_5249\slide03_IMG_4649-IMG_5249_classification_report.csv
+16,45,14,2,3,TB 2+,tb2+,slide04_IMG_5262-IMG_5340_classification_report.csv,overlap30\slide04_IMG_5262-IMG_5340\slide04_IMG_5262-IMG_5340_classification_report.csv
+16,29,11,5,3,TB 2+,tb2+,slide05_IMG_5343-IMG_5982_classification_report.csv,overlap30\slide05_IMG_5343-IMG_5982\slide05_IMG_5343-IMG_5982_classification_report.csv
+16,29,7,9,4,TB 2+,tb2+,slide02_IMG_3553-IMG_4642_classification_report.csv,overlap50\slide02_IMG_3553-IMG_4642\slide02_IMG_3553-IMG_4642_classification_report.csv
+16,56,16,0,4,TB 2+,tb2+,slide03_IMG_4649-IMG_5249_classification_report.csv,overlap50\slide03_IMG_4649-IMG_5249\slide03_IMG_4649-IMG_5249_classification_report.csv
+16,45,14,2,3,TB 2+,tb2+,slide04_IMG_5262-IMG_5340_classification_report.csv,overlap50\slide04_IMG_5262-IMG_5340\slide04_IMG_5262-IMG_5340_classification_report.csv
+16,29,11,5,3,TB 2+,tb2+,slide05_IMG_5343-IMG_5982_classification_report.csv,overlap50\slide05_IMG_5343-IMG_5982\slide05_IMG_5343-IMG_5982_classification_report.csv
+16,17,9,7,2,TB 2+,tb3+,slide01_IMG_2123-IMG_2857_classification_report.csv,overlap20\slide01_IMG_2123-IMG_2857\slide01_IMG_2123-IMG_2857_classification_report.csv
+16,17,9,7,2,TB 2+,tb3+,slide01_IMG_2123-IMG_2857_classification_report.csv,overlap30\slide01_IMG_2123-IMG_2857\slide01_IMG_2123-IMG_2857_classification_report.csv
+16,17,9,7,2,TB 2+,tb3+,slide01_IMG_2123-IMG_2857_classification_report.csv,overlap50\slide01_IMG_2123-IMG_2857\slide01_IMG_2123-IMG_2857_classification_report.csv

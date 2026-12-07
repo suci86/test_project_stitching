@@ -1,0 +1,11 @@
+{
+  "source_run": "C:\\Users\\farellfahrozi\\Documents\\Projects\\my_github\\stitching_mosaic_image\\runs\\train\\rtdetr_l_afb\\weights\\best.pt",
+  "pretrained": "rtdetr-l.pt",
+  "epochs": 110,
+  "imgsz": 640,
+  "best_conf": 0.37,
+  "valid_f1": 0.3199,
+  "test_precision": 0.2258,
+  "test_recall": 0.4074,
+  "test_f1": 0.2906
+}

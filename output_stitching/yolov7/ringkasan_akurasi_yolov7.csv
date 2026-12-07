@@ -1,0 +1,5 @@
+model,overlap,det_precision_%,det_recall_%,det_f1_%,det_mAP50_%,det_mAP50-95_%,conf,samples,grade_accuracy_%,stitch_accuracy_%,stitch_mean_error_px,overlap_twin_rate_%,gt_registration_%,gt_mean_reg_error_px,gt_count_accuracy_%,gt_true_afb,gt_counted_afb,gt_mosaic_precision_%,gt_mosaic_recall_%,gt_mosaic_f1_%
+yolov7,20,41.71,21.96,28.77,23.1,7.13,0.07,9,66.67,100.0,0.13,76.38,100.0,0.37,53.0,378,179,51.96,24.6,33.39
+yolov7,30,41.71,21.96,28.77,23.1,7.13,0.07,9,66.67,100.0,0.13,76.38,100.0,0.37,53.0,378,179,51.96,24.6,33.39
+yolov7,50,41.71,21.96,28.77,23.1,7.13,0.07,9,66.67,100.0,0.13,76.38,100.0,0.37,53.0,378,179,51.96,24.6,33.39
+yolov7,all,41.71,21.96,28.77,23.1,7.13,0.07,27,66.67,100.0,0.13,76.38,100.0,0.37,53.0,1134,537,51.96,24.6,33.39

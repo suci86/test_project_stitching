@@ -1,0 +1,5 @@
+model,overlap,det_precision_%,det_recall_%,det_f1_%,det_mAP50_%,det_mAP50-95_%,conf,samples,grade_accuracy_%,stitch_accuracy_%,stitch_mean_error_px,overlap_twin_rate_%,gt_registration_%,gt_mean_reg_error_px,gt_count_accuracy_%,gt_true_afb,gt_counted_afb,gt_mosaic_precision_%,gt_mosaic_recall_%,gt_mosaic_f1_%
+rtdetr,20,22.58,40.74,29.06,20.75,7.07,0.37,9,88.89,100.0,0.13,72.0,100.0,0.37,62.57,378,392,43.88,45.5,44.68
+rtdetr,30,22.58,40.74,29.06,20.75,7.07,0.37,9,88.89,100.0,0.13,72.0,100.0,0.37,62.57,378,392,43.88,45.5,44.68
+rtdetr,50,22.58,40.74,29.06,20.75,7.07,0.37,9,88.89,100.0,0.13,72.0,100.0,0.37,62.57,378,392,43.88,45.5,44.68
+rtdetr,all,22.58,40.74,29.06,20.75,7.07,0.37,27,88.89,100.0,0.13,72.0,100.0,0.37,62.57,1134,1176,43.88,45.5,44.68
