@@ -120,3 +120,14 @@ Langkah per sampel:
 | 10–99 per 100 LP | TB 1+ |
 | 1–10 per LP | TB 2+ |
 | > 10 per LP | TB 3+ |
+
+## 6. Monitoring
+
+```bash
+uv run python tools/monitor_training.py --watch 60    # progres training per model (%, metrik, ETA)
+uv run python tools/monitor_push.py --watch 2         # progres git push (jalankan di terminal kedua)
+```
+
+`monitor_push.py` menampilkan dua tahap push: bobot `models/*.pt` lewat Git LFS, lalu data git,
+dengan persentase, kecepatan dan perkiraan sisa waktu. Tanpa push berjalan, ia mengecek apakah
+branch lokal sudah sama dengan GitHub.
