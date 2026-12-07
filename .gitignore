@@ -21,16 +21,13 @@ projects_output/
 output_split/
 traced_model.pt
 
-# Reports (CSV/TXT) are tracked; rendered images and run markers are not
-output/**/*.jpg
-output_stitching/**/*.jpg
+# Reports and rendered images are tracked; run markers are not
 output_stitching/**/.done
 
-# Training runs: keep the per-model metrics and curves, not weights, batch images or logs
+# Training runs: keep the per-model metrics, curves and batch images, not weights or logs
 runs/*
 !runs/train/
 runs/train/*/weights/
-runs/train/*/*.jpg
 runs/train/*/events.out.tfevents.*
 !runs/training_status.csv
 !runs/training_progress.png
