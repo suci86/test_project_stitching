@@ -310,7 +310,7 @@ If you haven't followed the link to dataset given in description, here it is aga
 #!pip install roboflow
 
 from roboflow import Roboflow
-rf = Roboflow(api_key="zcDIgks11LAMc0lolfUP")
+rf = Roboflow(api_key="YOUR_ROBOFLOW_API_KEY")
 project = rf.workspace("citra").project("tes-j15gl")
 dataset = project.version(11).download("yolov7")
 
@@ -320,7 +320,7 @@ dataset = project.version(11).download("yolov7")
 #!pip install roboflow
 
 from roboflow import Roboflow
-rf = Roboflow(api_key="KoBPEdoIoyCqsLfB1mfo")
+rf = Roboflow(api_key="YOUR_ROBOFLOW_API_KEY")
 project = rf.workspace("suci-aulia").project("afb-test-y7")
 dataset = project.version(9).download("yolov7")
 
@@ -329,7 +329,7 @@ dataset = project.version(9).download("yolov7")
 #SCA AFB 120 images
 
 from roboflow import Roboflow
-rf = Roboflow(api_key="KoBPEdoIoyCqsLfB1mfo")
+rf = Roboflow(api_key="YOUR_ROBOFLOW_API_KEY")
 project = rf.workspace("suci-aulia").project("afb-test-y7")
 dataset = project.version(2).download("yolov7")
 
