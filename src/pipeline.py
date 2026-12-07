@@ -40,6 +40,7 @@ def _compute_grid_positions(
     tile_h: int,
     tile_w: int,
     overlap_ratio: float = 0.3,
+    overlap_y: Optional[float] = None,
 ) -> list[np.ndarray]:
     """
     Compute grid-based transforms by estimating tile positions from
@@ -54,8 +55,10 @@ def _compute_grid_positions(
     Returns:
         List of 3x3 translation matrices (one per tile)
     """
-    step_x = int(tile_w * (1 - overlap_ratio))
-    step_y = int(tile_h * (1 - overlap_ratio))
+    if overlap_y is None:
+        overlap_y = overlap_ratio
+    step_x = int(round(tile_w * (1 - overlap_ratio)))
+    step_y = int(round(tile_h * (1 - overlap_y)))
 
     transforms = []
     for r in range(n_rows):
@@ -67,9 +70,84 @@ def _compute_grid_positions(
 
     logger.info(
         f"Grid positions: step_x={step_x}, step_y={step_y}, "
-        f"overlap={overlap_ratio:.0%}"
+        f"overlap x={overlap_ratio:.1%} y={overlap_y:.1%}"
     )
     return transforms
+
+
+def _estimate_overlap(
+    images: list[np.ndarray],
+    n_rows: int,
+    n_cols: int,
+    min_overlap: float = 0.08,
+    max_overlap: float = 0.75,
+    downscale: int = 2,
+    min_peak: float = 0.6,
+    max_pairs: int = 24,
+) -> tuple[Optional[float], Optional[float], dict]:
+    """
+    Measure the real horizontal / vertical overlap of the grid from the images.
+
+    The configured overlap is only what the operator set on the microscope; the
+    real stage step differs (backlash, calibration). Phase correlation inside
+    the *assumed* overlap strip cannot recover from a wrong assumption (it only
+    sees the strip and rejects residuals > 15 %), so the whole set collapses
+    when the setting is off by 10-20 %.
+
+    For each neighbour pair, a thin strip at the leading edge of tile b (which
+    lies inside tile a for any overlap >= min_overlap) is searched in tile a with
+    normalised cross-correlation over the whole min..max overlap range. The
+    median over confident pairs is the estimate; None if too few pairs agree
+    (e.g. empty fields), in which case the caller keeps the configured value.
+    """
+    def gray(img):
+        g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) if img.ndim == 3 else img
+        if downscale > 1:
+            g = cv2.resize(g, (g.shape[1] // downscale, g.shape[0] // downscale),
+                           interpolation=cv2.INTER_AREA)
+        return g.astype(np.float32)
+
+    def measure(pairs, axis):
+        vals, peaks = [], []
+        for a, b in pairs[:max_pairs]:
+            ga, gb = gray(images[a]), gray(images[b])
+            if axis == 1:  # transpose so both directions are "horizontal"
+                ga, gb = ga.T.copy(), gb.T.copy()
+            h, w = ga.shape
+            tw = max(8, int(w * min_overlap))
+            m = int(h * 0.15)
+            tpl = gb[m:h - m, :tw]
+            if tpl.std() < 2:
+                continue
+            x0 = int(w * (1 - max_overlap))
+            res = cv2.matchTemplate(ga[:, x0:], tpl, cv2.TM_CCOEFF_NORMED)
+            _, peak, _, loc = cv2.minMaxLoc(res)
+            if peak < min_peak:
+                continue
+            dx = x0 + loc[0]
+            vals.append(1.0 - dx / w); peaks.append(peak)
+        return vals, peaks
+
+    h_pairs = [(r * n_cols + c, r * n_cols + c + 1) for r in range(n_rows) for c in range(n_cols - 1)]
+    v_pairs = [(r * n_cols + c, (r + 1) * n_cols + c) for r in range(n_rows - 1) for c in range(n_cols)]
+    # spread the sample over the whole grid
+    rng = np.random.default_rng(0)
+    h_pairs = [h_pairs[i] for i in rng.permutation(len(h_pairs))]
+    v_pairs = [v_pairs[i] for i in rng.permutation(len(v_pairs))]
+
+    out = []
+    info = {}
+    for name, pairs, axis in (("x", h_pairs, 0), ("y", v_pairs, 1)):
+        vals, peaks = measure(pairs, axis)
+        est = None
+        if len(vals) >= max(2, int(0.3 * min(len(pairs), max_pairs))):
+            med = float(np.median(vals))
+            agree = [v for v in vals if abs(v - med) < 0.02]
+            if len(agree) >= 0.5 * len(vals):
+                est = float(np.mean(agree))
+        info[name] = {"pairs": len(pairs[:max_pairs]), "confident": len(vals), "estimate": est}
+        out.append(est)
+    return out[0], out[1], info
 
 
 def _refine_grid_with_global_optimization(
@@ -184,9 +262,14 @@ def _refine_grid_with_global_optimization(
                     f"residual (dx={dx:.1f}, dy={dy:.1f}, response={response:.2f})"
                 )
                 continue
-            # Total shift from i to j = base_grid_shift + phase_corr_residual
-            x_constraints.append((idx_a, idx_b, base_dx + dx, response))
-            y_constraints.append((idx_a, idx_b, base_dy + dy, response))
+            # cv2.phaseCorrelate(a, b) returns the shift of b's CONTENT relative
+            # to a's. If tile b truly sits `e` px further than the grid prior,
+            # its overlap strip shows the scene shifted by -e, so the residual
+            # must be SUBTRACTED. (Adding it pushed every tile the wrong way by
+            # 2e; verified on synthetic tiles with known jitter, see
+            # tools/eval_stitching_synthetic.py.)
+            x_constraints.append((idx_a, idx_b, base_dx - dx, response))
+            y_constraints.append((idx_a, idx_b, base_dy - dy, response))
 
     if not x_constraints:
         logger.warning("No high-confidence shifts found. Using initial grid.")
@@ -260,6 +343,7 @@ class StitchingPipeline:
         mode: str = "grid",
         device: Optional[str] = None,
         transform_type: str = "auto",
+        estimate_overlap: bool = True,
     ):
         """
         Args:
@@ -269,7 +353,10 @@ class StitchingPipeline:
             mode: 'grid' (position-based) or 'feature' (SIFT/LoFTR-based)
             device: GPU device for deep learning
             transform_type: 'auto', 'homography', 'affine', or 'translation'
+            estimate_overlap: measure the real overlap from the tiles and use the
+                configured overlap only as a fallback (see _estimate_overlap)
         """
+        self.estimate_overlap = estimate_overlap
         self.blend_mode = blend_mode
         self.overlap_ratio = overlap_ratio
         self.mode = mode
@@ -355,8 +442,19 @@ class StitchingPipeline:
         
         # -- Step 2: Compute tile positions --
         logger.info("Step 2/5: Computing grid positions...")
+        overlap_setting = current_overlap
+        ov_x = ov_y = current_overlap
+        if self.estimate_overlap and n_tiles > 1:
+            est_x, est_y, ov_info = _estimate_overlap(images, rows, cols)
+            ov_x = est_x if est_x is not None else current_overlap
+            ov_y = est_y if est_y is not None else current_overlap
+            logger.info(
+                f"Overlap setting {current_overlap:.0%} -> measured x={ov_x:.1%} y={ov_y:.1%} "
+                f"({ov_info})"
+            )
+            current_overlap = (ov_x + ov_y) / 2
         expected_grid_H = _compute_grid_positions(
-            rows, cols, tile_h, tile_w, current_overlap
+            rows, cols, tile_h, tile_w, ov_x, ov_y
         )
         
         if self.mode == "grid":
@@ -444,7 +542,7 @@ class StitchingPipeline:
                 f"falling back to grid positioning"
             )
             global_H = _compute_grid_positions(
-                rows, cols, tile_h, tile_w, current_overlap
+                rows, cols, tile_h, tile_w, ov_x, ov_y
             )
             offset, (canvas_w, canvas_h) = compute_canvas_size(
                 global_H, (tile_h, tile_w)
@@ -580,6 +678,8 @@ class StitchingPipeline:
                 "tile_shape": (tile_h, tile_w),
                 "canvas_size": (canvas_w, canvas_h),
                 "crop_offset": (cmin, rmin),
+                "overlap_setting": overlap_setting,
+                "overlap_used": (ov_x, ov_y),
                 # Raw (un-enhanced) mosaic for downstream detection consumers
                 # that need pixel-content consistent with source tiles.
                 "raw_mosaic": raw_mosaic,

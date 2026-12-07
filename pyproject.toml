@@ -23,6 +23,9 @@ dependencies = [
     "colorama>=0.4.6",
     "wandb>=0.25.0",
     "thop>=0.1.1.post2209072238",
+    "ultralytics>=8.4",
+    "tensorboard>=2.22.0",
+    "protobuf>=6.33.6",
 ]
 
 [[tool.uv.index]]

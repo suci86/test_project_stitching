@@ -1,123 +1,122 @@
-# Panduan Penggunaan Deteksi TBC (YOLOv7)
+# Panduan Deteksi AFB + Stitching Mosaic (RT-DETR, YOLO26, YOLOv7)
 
-Dokumen ini menjelaskan cara menggunakan sistem deteksi TBC yang telah direfaktor.
+Alur kerja mengikuti notebook `src/tbc_detection/3SCA_SK4_Y7_ep110.ipynb`
+(dataset → training 110 epoch → evaluasi → deteksi per FoV → klasifikasi → laporan),
+dengan tiga model deteksi yang masing-masing punya file sendiri:
 
-## 1. Persiapan Lingkungan (Prerequisites)
+| Model | File | Pretrained | Training |
+| :--- | :--- | :--- | :--- |
+| RT-DETR | `src/tbc_detection/detector_rtdetr.py` | `rtdetr-l.pt` | Ultralytics, 110 epoch, img 640, batch 4 |
+| YOLO26 | `src/tbc_detection/detector_yolo26.py` | `yolo26m.pt` | Ultralytics, 110 epoch, img 640, batch 8 |
+| YOLOv7 | `src/tbc_detection/detector_yolov7.py` | `yolov7-w6_training.pt` | `train_aux.py` + `hyp.scratch.custom.yaml` (sama dengan notebook), 110 epoch, batch 4 |
 
-Pastikan dependensi Python sudah terinstall. Proyek ini menggunakan `uv` untuk manajemen paket.
+## 1. Persiapan
 
 ```bash
+git lfs install                                        # bobot models/*.pt disimpan dengan Git LFS
+git clone --recursive https://github.com/suci86/test_project_stitching.git
 uv sync
 ```
 
-Jika tidak menggunakan `uv`, install manual dengan pip:
-```bash
-pip install -r src/tbc_detection/requirements.txt
-```
-
-> **Catatan:** Folder `src/yolov7` harus ada di dalam direktori proyek karena berisi source code model.
-
-## 2. Menjalankan Deteksi
-
-Gunakan script `src/tbc_detection/main_pipeline.py` untuk menjalankan proses deteksi.
-
-### ☁️ Eksekusi di Google Colab
-Saat menjalankan di Google Colab, pastikan Anda telah me-*mount* Google Drive untuk mencegah *error* terkait penyimpanan *local / temporary*.
+Repo sudah berisi dataset (`datasets/`), bobot terbaik ketiga model (`models/best_*.pt` + model card
+`best_*.json`), laporan CSV (`output/`, `output_stitching/`) dan kurva training (`runs/train/<nama>/`).
+Dataset hanya perlu diunduh ulang dari Roboflow jika ingin versi terbaru:
 
 ```bash
-# Contoh eksekusi dengan membaca data dari Google Drive
-!python src/tbc_detection/main_pipeline.py --source "/content/drive/MyDrive/Positif_3+/25006901A4-265" --weights "./models/best.pt" --conf 0.25
+uv run python tools/download_roboflow_dataset.py      # dataset -> datasets/ta_mosaic-microscopic-images-v3-yolov8
 ```
+API key Roboflow dibaca dari `ROBOFLOW_API_KEY` atau file `.env` (tidak ikut di-commit).
+`src/yolov7` adalah submodule repo resmi YOLOv7; jika kosong (clone tanpa `--recursive`), repo itu
+di-clone otomatis beserta patch kompatibilitas torch/numpy baru. Bobot pretrained (`yolo26m.pt`,
+`rtdetr-l.pt`, `yolov7-w6_training.pt`) juga diunduh otomatis saat training.
 
-### Perintah Dasar (Lokal)
+## 2. Training + evaluasi
 
 ```bash
-uv run python src/tbc_detection/main_pipeline.py --source "PATH_KE_GAMBAR_ATAU_FOLDER"
+uv run python tools/train_all_detectors.py                 # ketiga model berurutan
+uv run python -m src.tbc_detection.detector_yolo26 all     # atau satu model saja
 ```
 
-### Argumen Penting
+Per model:
+1. training → `runs/train/<nama>/weights/best.pt`, disalin ke `models/best_<model>.pt`
+2. confidence threshold dipilih dari F1 terbaik pada split **valid**, disimpan di `models/best_<model>.json`
+3. precision, recall, F1 (IoU 0.5) pada split **test** dengan conf tersebut, ditambah mAP50 dan mAP50-95
+   → `output/metrics/detection_metrics.csv`
 
-| Argumen | Deskripsi | Default |
-| :--- | :--- | :--- |
-| `--source` | Path ke file gambar, video, atau folder dataset. | Wajib |
-| `--weights` | Path ke file model `.pt`. | `models/best.pt` |
-| `--conf` | Confidence threshold (batas keyakinan minimal). | `0.25` |
-| `--download-data` | Download dataset dari Roboflow (perlu API KEY). | `False` |
+Ketiga model dievaluasi dengan protokol yang sama sehingga angkanya bisa dibandingkan.
 
-### Contoh Penggunaan
+## 3. Detect-then-stitch
 
-**1. Mendeteksi Dataset Lokal (Contoh `Positif 3+`)**
+Letakkan tile FoV mentah per sampel di `datasets/<kategori>/<sampel>/`
+(kategori: `negatif`, `scanty`, `tb1+`, `tb2+`, `tb3+`). Overlap dibaca dari `overlap.txt`
+di folder sampel, dari folder `overlapNN` pada path, atau dari argumen `--overlap`.
+
 ```bash
-uv run python src/tbc_detection/main_pipeline.py --source "Positif 3+/25006901A4-265" --weights "models/best.pt" --conf 0.25
+# satu sampel
+uv run python src/detect_and_stitch.py -i "datasets/tb3+/25000901A3-203" --model yolo26 --overlap 0.3
+
+# semua sampel x semua model + laporan CSV
+uv run python tools/run_detect_stitch_all.py --overlaps 0.2 0.3 0.5
 ```
 
-**2. Mendeteksi Satu Gambar**
+### Data uji mosaic dengan ground truth (`datasets/mosaic_test`)
+
+Gambar Roboflow adalah lapang pandang (FoV) terpisah, bukan tile yang saling overlap,
+sehingga tidak bisa langsung di-stitch. `tools/build_mosaic_testset.py` membuat "slide"
+dari split **test** (tidak dipakai untuk training maupun tuning conf):
+
+1. FoV diurutkan menurut nama sumber (IMG_xxxx), lalu diambil 9 per slide (3×3)
+2. pinggir putih letterbox dibuang (→ 640×480), lalu 9 FoV disusun menjadi satu kanvas
+3. kanvas dipotong menjadi 4×4 tile 640×480 dengan overlap **sebenarnya 30%** + jitter posisi ±8 px
+4. `groundtruth.json` per slide berisi posisi tile sebenarnya, semua box AFB, jumlah AFB,
+   dan grade IUATLD yang benar (grade ini juga menjadi nama folder kategori)
+
+Set tile yang sama diproses dengan tiga setelan overlap (20/30/50%):
+
 ```bash
-uv run python src/tbc_detection/main_pipeline.py --source "test_image.jpg"
+uv run python tools/build_mosaic_testset.py
+uv run python tools/run_detect_stitch_all.py --data-root datasets/mosaic_test --overlaps 0.2 0.3 0.5
 ```
 
-**3. Download Data dari Roboflow & Deteksi**
+Jika ada `groundtruth.json`, laporan juga memuat kolom `gt_*`: akurasi registrasi
+terhadap posisi sebenarnya, akurasi penghitungan AFB, serta precision/recall/F1 deteksi pada mosaic.
+
+Untuk inference di CPU (misalnya saat GPU sedang training): `TBC_DEVICE=cpu`.
+
+Stitching otomatis per model begitu training + evaluasinya selesai (tanpa menunggu model lain),
+hasil tiap model di folder sendiri `output_stitching/<model>/`:
+
 ```bash
-# Pastikan ROBOFLOW_API_KEY sudah diset di environment variables
-uv run python src/tbc_detection/main_pipeline.py --download-data --source "datasets/tes-j15gl-v11/test/images"
+uv run python tools/stitch_when_trained.py          # menunggu, cek tiap 5 menit
+uv run python tools/stitch_when_trained.py --once   # hanya model yang sudah siap
 ```
 
-## 3. Workflow "Detect then Stitch" (Akurat untuk Mosaic)
+Langkah per sampel:
+1. deteksi AFB pada setiap tile mentah
+2. stitching (grid + phase correlation + global least squares)
+3. proyeksi box ke koordinat mosaic
+4. de-duplikasi: setiap box hanya dihitung oleh tile yang pusatnya paling dekat
+   (AFB di area overlap tidak terhitung dua kali)
+5. klasifikasi IUATLD/WHO per 100 lapang pandang **efektif** (luas mosaic / luas 1 tile)
+6. akurasi stitching: persentase pasangan tile bertetangga yang offset-nya cocok (≤ 3 px) dengan korelasi gambar
 
-Jika Anda ingin mendeteksi bakteri pada gambar area besar (Mosaic), jangan langsung mendeteksi gambar hasil mosaic. Gunakan script `src/detect_and_stitch.py` untuk menjalankan deteksi pada potongan gambar (per-image) lalu menggabungkannya ke gambar mosaic beserta titik koordinatnya secara akurat 100%.
+## 4. Laporan CSV
 
-### Perintah Dasar
-```bash
-uv run python src/detect_and_stitch.py --input "PATH_KE_FOLDER_GAMBAR_RAW" --output "PATH_OUTPUT_FOLDER"
-```
+| File | Isi |
+| :--- | :--- |
+| `output_stitching/<model>/<Kategori>/overlapXX/<sampel>/<sampel>_classification_report.csv` | 6 kolom per sampel |
+| `output_stitching/<model>/laporan_gabungan_<model>.csv` | gabungan, format sama dengan `output/gabungan_hasil_deteksi.csv` |
+| `output_stitching/<model>/detail_gabungan_<model>.csv` | semua metrik per sampel (FoV efektif, grade vs kategori, akurasi stitching, ...) |
+| `output_stitching/ringkasan_akurasi_model.csv` | perbandingan model per setelan overlap (+ baris `all`): P/R/F1/mAP deteksi, akurasi grading, akurasi stitching, kolom `gt_*` |
+| `output/metrics/detection_metrics.csv` | riwayat evaluasi deteksi |
+| `output/metrics/stitching_synthetic.csv` | benchmark stitching dengan ground truth (`tools/eval_stitching_synthetic.py`) |
 
-### Contoh Penggunaan
-```bash
-uv run python src/detect_and_stitch.py --input "datasets/tb3+/25000901A3-203" --output "runs/detect_stitch" --conf 0.25
-```
+## 5. Klasifikasi (IUATLD / WHO)
 
-Script ini akan otomatis:
-1. Menjalankan deteksi YOLO pada tiap gambar didalam folder.
-2. Melakukan stitching / mosaic pada gambar-gambar tersebut.
-3. Melakukan transformasi koordinat dari setiap gambar kedalam koordinat gambar gigapixel mosaic secara proporsional.
-4. Menghasilkan gambar mosaic baru yang sudah di-annotasi `AFB` beserta file `.txt` labelnya.
-5. Memberikan laporan ringkasan TBC (*Classification Result*).
-
-## 4. Memahami Hasil Output
-
-Setelah proses selesai, hasil deteksi akan disimpan di folder `runs/detect/exp*` (nama folder akan bertambah setiap kali dijalankan, misal `exp`, `exp2`, `exp3`). Atau jika menggunakan mode "Detect then Stitch", hasilnya ada di direktori output yang di tentukan (contoh: `runs/detect_stitch`).
-
-Di dalam folder tersebut terdapat:
-- **`*.jpg`**: Gambar asli yang telah diberi kotak deteksi (bounding box).
-- **`labels/*.txt`**: File teks berisi koordinat deteksi.
-- **`crop/`**: (Jika diaktifkan) Folder berisi potongan gambar bakteri (AFB) yang terdeteksi.
-
-### Laporan di Terminal
-Di akhir proses, terminal akan menampilkan ringkasan seperti berikut:
-
-```text
-=============================================
-               RESULT [Yolov7]
-=============================================
-Total Field of View          : 20 images
-Total Boxes (Cropped)        : 34 AFB
-=============================================
-               RESULT [Yolov7_opt]
-=============================================
-Total FoVs(+)                : 16  FoVs
-Total FoVs(-)                : 4  FoVs
-Av AFB/FoVs(+)               : 3 AFB/FoVs(+)
-Classification Result        : TB 1+ 
----------------------------------------------
-```
-- **Total Boxes**: Jumlah bakteri yang terdeteksi.
-- **Classification Result**: Klasifikasi tingkat keparahan TBC (Negatif, Scanty, 1+, 2+, 3+).
-
-## 5. Troubleshooting Umum
-
-**Error: `YOLOv7 modules not found`**
-- Pastikan folder `src/yolov7` ada. Jika hilang, clone ulang: `git clone https://github.com/WongKinYiu/yolov7.git src/yolov7`
-- Pastikan Anda menjalankan perintah dari root folder proyek (`project_stitch_tier3`).
-
-**Error: `WeightsUnpickler error`**
-- Ini terjadi karena kebijakan keamanan baru di PyTorch. Script `detect.py` dan `yolov7` sudah dipatch untuk menangani ini secara otomatis. Pastikan menggunakan code terbaru.
+| AFB | Hasil |
+| :--- | :--- |
+| 0 per 100 LP | Negatif |
+| 1–9 per 100 LP | Scanty (n AFB/100 FoV) |
+| 10–99 per 100 LP | TB 1+ |
+| 1–10 per LP | TB 2+ |
+| > 10 per LP | TB 3+ |
